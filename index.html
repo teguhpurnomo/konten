@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>Command Center</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+
+body{
+
+background:#0f172a;
+color:white;
+
+}
+
+.card{
+
+background:#1e293b;
+padding:20px;
+border-radius:12px;
+
+}
+
+input,textarea{
+
+width:100%;
+padding:10px;
+margin-bottom:10px;
+background:#0f172a;
+border:1px solid #334155;
+border-radius:6px;
+
+}
+
+button{
+
+background:#2563eb;
+padding:10px 20px;
+border-radius:6px;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="max-w-6xl mx-auto p-10">
+
+<h1 class="text-3xl font-bold mb-10">
+
+Command Center Executive Brief
+
+</h1>
+
+
+<div class="grid grid-cols-3 gap-6 mb-10">
+
+<div class="card">
+<h3>Total Brief</h3>
+<p id="total" class="text-3xl"></p>
+</div>
+
+<div class="card">
+<h3>Isu Aktif</h3>
+<p id="isu" class="text-3xl"></p>
+</div>
+
+<div class="card">
+<h3>Brief Hari Ini</h3>
+<p id="today" class="text-3xl"></p>
+</div>
+
+</div>
+
+
+<div class="card mb-10">
+
+<h2 class="text-xl mb-4">
+
+Buat Executive Brief
+
+</h2>
+
+<input id="kategori" placeholder="Kategori Isu">
+
+<input id="tanggal" type="date">
+
+<textarea id="radar" placeholder="Radar Isu"></textarea>
+
+<textarea id="skenario" placeholder="Skenario Eksekusi"></textarea>
+
+<input id="talk1" placeholder="Talking Point 1">
+
+<input id="talk2" placeholder="Talking Point 2">
+
+<input id="talk3" placeholder="Talking Point 3">
+
+<textarea id="narasi" placeholder="Narasi Inti"></textarea>
+
+<button onclick="saveBrief()">
+
+Simpan Brief
+
+</button>
+
+</div>
+
+
+<div class="card">
+
+<h2 class="text-xl mb-4">
+
+Arsip Brief
+
+</h2>
+
+<div id="list"></div>
+
+</div>
+
+
+</div>
+
+
+<script>
+
+function getData(){
+
+return JSON.parse(localStorage.getItem("brief"))||[]
+
+}
+
+function saveBrief(){
+
+let data=getData()
+
+let brief={
+
+kategori:kategori.value,
+tanggal:tanggal.value,
+radar:radar.value,
+skenario:skenario.value,
+talk1:talk1.value,
+talk2:talk2.value,
+talk3:talk3.value,
+narasi:narasi.value
+
+}
+
+data.push(brief)
+
+localStorage.setItem("brief",JSON.stringify(data))
+
+load()
+
+}
+
+function load(){
+
+let data=getData()
+
+total.innerText=data.length
+
+isu.innerText=data.length
+
+list.innerHTML=""
+
+data.forEach((b,i)=>{
+
+list.innerHTML+=`
+
+<div style="margin-bottom:10px">
+
+<b>${b.tanggal}</b> - ${b.kategori}
+
+<button onclick="view(${i})">Lihat</button>
+
+</div>
+
+`
+
+})
+
+}
+
+function view(i){
+
+let b=getData()[i]
+
+alert(
+
+`Kategori: ${b.kategori}
+
+Radar Isu:
+${b.radar}
+
+Narasi:
+${b.narasi}`
+
+)
+
+}
+
+load()
+
+</script>
+
+</body>
+
+</html>
